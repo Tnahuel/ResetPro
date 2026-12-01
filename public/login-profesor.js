@@ -24,8 +24,12 @@ const roleCopy = {
 
 roleButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    roleButtons.forEach((b) => b.classList.remove("active"));
+    roleButtons.forEach((b) => {
+      b.classList.remove("active");
+      b.setAttribute("aria-selected", "false");
+    });
     btn.classList.add("active");
+    btn.setAttribute("aria-selected", "true");
     selectedRole = btn.dataset.role;
 
     const copy = roleCopy[selectedRole];
@@ -33,6 +37,20 @@ roleButtons.forEach((btn) => {
     loginSub.textContent = copy.sub;
   });
 });
+
+// Mostrar / ocultar contraseña
+const togglePwdBtn = document.getElementById("togglePassword");
+const eyeOpen = document.getElementById("eyeOpen");
+const eyeClosed = document.getElementById("eyeClosed");
+
+if (togglePwdBtn) {
+  togglePwdBtn.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    eyeOpen.classList.toggle("hidden", !isPassword);
+    eyeClosed.classList.toggle("hidden", isPassword);
+  });
+}
 
 if (loginForm) {
   loginForm.addEventListener("submit", async (e) => {
