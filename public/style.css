@@ -411,6 +411,12 @@ nav{margin-left:auto; margin-right:auto;}
   .sc-head .dot{display:none;}
 }
 
+/* Escritorio: baja el cuadro para alinear su borde superior con la "T" del título.
+   (con align-items:center, un margen de 66px lo corre ~33px hacia abajo) */
+@media (min-width:901px){
+  .hero-visual{margin-top:66px;}
+}
+
 /* =====================================================
    SECCIONES
    ===================================================== */
