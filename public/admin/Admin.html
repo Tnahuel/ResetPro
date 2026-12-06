@@ -6,7 +6,7 @@
 <title>ResetPro — Panel de Administración</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="Admin.css">
 </head>
 <body>
@@ -324,5 +324,11 @@
 <script src="../resetpro-api.js"></script>
 <script src="admin.js"></script>
 <script src="tablas-responsive.js"></script>
+<script>
+/* Cápsula flotante -> barra completa al hacer scroll */
+(function(){var h=document.querySelector('header');if(!h)return;
+function f(){h.classList.toggle('scrolled',window.scrollY>40);}
+window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
 </body>
 </html>
