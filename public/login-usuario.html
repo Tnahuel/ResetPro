@@ -87,5 +87,11 @@
 
 <script src="resetpro-api.js"></script>
 <script src="login-usuario.js"></script>
+<script>
+/* Cápsula flotante -> barra completa al hacer scroll */
+(function(){var h=document.querySelector('header.top');if(!h)return;
+function f(){h.classList.toggle('scrolled',window.scrollY>40);}
+window.addEventListener('scroll',f,{passive:true});f();})();
+</script>
 </body>
 </html>
